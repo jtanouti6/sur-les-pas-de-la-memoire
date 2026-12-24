@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon programme · Concert du 14 mai 2027</title>
+<meta name="claude:search" content="Programme personnel de préparation d'un chanteur-guitariste amazigh pour un concert le 14 mai 2027 : compte à rebours, objectifs de la semaine en chant et en guitare à cocher, calendrier de décembre à mai où l'on note chaque jour paroles, chant et guitare, et suivi par chanson du niveau de mémorisation des paroles, du chant et de la guitare. Ressemble à un carnet d'entraînement ou à un tracker d'habitudes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+Tifinagh&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#1d2430;--mut:#6b7280;--line:#e9e6e0;--soft:#f7f5f1;
+--blue:#1f6fb8;--green:#3d9a3a;--yellow:#f2c230;--red:#c8302c;--earth:#9a6a3c;
+--p:var(--blue);--c:var(--red);--g:var(--green)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0}
+.tri{height:8px;background:linear-gradient(90deg,var(--blue) 0 33.3%,var(--green) 0 66.6%,var(--yellow) 0)}
+.band{padding:clamp(22px,4vw,44px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+header{position:relative;overflow:hidden}
+header .z{position:absolute;right:-2vw;top:-6vw;font:clamp(180px,30vw,380px)/1 "Noto Sans Tifinagh",serif;color:var(--red);opacity:.07;pointer-events:none;user-select:none}
+.k{color:var(--blue);font-weight:600}
+header h1{font-size:clamp(32px,5vw,52px);margin-top:6px}
+header h1 b{color:var(--red)}
+header p{color:var(--mut);margin:10px 0 0;max-width:62ch}
+.top{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:24px;position:relative}
+.stat{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:#fff;display:flex;gap:16px;align-items:center}
+.stat b{font-size:40px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;display:block}
+.stat span{color:var(--mut);font-size:14px}
+.ring{width:64px;height:64px;flex:none}
+h2{font-size:clamp(24px,3vw,32px);display:flex;gap:10px;align-items:baseline}
+h2::before{content:"ⵣ";font:400 .8em "Noto Sans Tifinagh",serif;color:var(--red)}
+.sub{color:var(--mut);margin:6px 0 0}
+section+section{border-top:1px solid var(--line)}
+button{font:600 15px Figtree,sans-serif;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;padding:0 14px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+/* semaine */
+.week{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);margin-top:18px}
+@media(min-width:900px){.week{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:#fff}
+.card.soft{background:var(--soft)}
+.card h3{font-size:19px}
+.wk-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.wk-nav{display:flex;gap:6px}.wk-nav #wprev,.wk-nav #wnext{width:44px;padding:0}
+.pill{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--soft);color:var(--mut)}
+.pill.ph1{background:#e6f0fa;color:var(--blue)}.pill.ph2{background:#e8f4e7;color:var(--green)}.pill.ph3{background:#fdf3d4;color:#8a6a00}.pill.ph4{background:#fbe5e4;color:var(--red)}
+.obj{margin-top:14px}
+.obj h4{margin:12px 0 4px;font-size:14px;display:flex;gap:8px;align-items:center}
+.obj h4 i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.obj label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.obj input{width:22px;height:22px;flex:none;margin-top:1px}
+.obj .ch input{accent-color:var(--c)}.obj .gu input{accent-color:var(--g)}
+.obj label:has(input:checked) span{text-decoration:line-through;color:var(--mut)}
+.today{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.tg{min-height:84px;border:2px solid var(--line);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:15px}
+.tg small{font-weight:400;color:var(--mut);font-size:12px}
+.tg[aria-pressed=true]{color:#fff;border-color:transparent}
+.tg[aria-pressed=true] small{color:#fff;opacity:.9}
+.tg.p[aria-pressed=true]{background:var(--p)}.tg.c[aria-pressed=true]{background:var(--c)}.tg.g[aria-pressed=true]{background:var(--g)}
+.tg .ic{font-size:22px;line-height:1}
+textarea{width:100%;margin-top:12px;font:15px Figtree,sans-serif;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:66px;resize:vertical}
+.routine ol{margin:10px 0 0;padding-left:20px}.routine li{padding:3px 0}
+.routine li b{color:var(--ink)}
+/* calendrier */
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:14px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.months{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));margin-top:18px}
+.mo h3{font-size:17px;margin-bottom:8px;text-transform:capitalize}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dow{font-size:11px;color:var(--mut);text-align:center;font-weight:600}
+.day{aspect-ratio:1;border:1px solid var(--line);border-radius:8px;min-height:0;padding:3px;display:flex;flex-direction:column;justify-content:space-between;font-size:12px;font-weight:600;background:#fff;position:relative}
+.day .bars{display:flex;gap:2px;height:5px}
+.day .bars i{flex:1;border-radius:2px;background:var(--line)}
+.day .bars i.on.p{background:var(--p)}.day .bars i.on.c{background:var(--c)}.day .bars i.on.g{background:var(--g)}
+.day.full{background:#f0f7ee}
+.day.out{visibility:hidden}
+.day.off{opacity:.35;cursor:default}
+.day.now{border:2px solid var(--ink)}
+.day.sel{outline:3px solid var(--yellow);outline-offset:1px}
+.day.gig{background:var(--red);color:#fff;border-color:var(--red)}
+.day.note::after{content:"";position:absolute;top:4px;right:4px;width:5px;height:5px;border-radius:50%;background:var(--earth)}
+/* chansons */
+.songs{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));margin-top:18px}
+.song{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:#fff}
+.song .hd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.song h3{font-size:18px}
+.song .meta{font-size:13px;color:var(--mut)}
+.song svg{width:46px;height:46px;flex:none}
+.lv{margin-top:10px}
+.lv .nm{font-size:13px;font-weight:600;display:flex;justify-content:space-between;color:var(--mut)}
+.lv .nm b{color:var(--ink);font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:4px}
+.steps button{min-height:30px;padding:0;border-radius:6px;background:var(--soft);border:0}
+.steps button.on{background:var(--col)}
+/* plan */
+.plan{display:grid;gap:10px;margin-top:18px}
+.prow{display:grid;grid-template-columns:110px minmax(0,1fr) 120px;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff;text-align:left;width:100%;min-height:56px}
+.prow.cur{border:2px solid var(--ink)}
+.prow .dt{font-size:13px;color:var(--mut)}
+.prow .tt{font-weight:600}
+.prow .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.prow .bar i{display:block;height:100%;background:var(--green)}
+@media(max-width:600px){.prow{grid-template-columns:1fr 70px}.prow .dt{grid-column:1/-1}}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.links a{color:var(--blue);font-weight:600}
+footer{padding:22px max(5vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:14px}
+footer b{color:var(--red);font-size:20px}
+#save{font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="tri"></div>
+<header class="band"><div class="in">
+<span class="z" aria-hidden="true">ⵣ</span>
+<div class="k">Mon programme personnel · Concert du 14 mai 2027</div>
+<h1>Apprendre mes chansons <b>par cœur</b></h1>
+<p>Chaque jour : les paroles, le chant, la guitare. Coche ce que tu as fait, suis chaque chanson jusqu'à « prêt pour la scène ».</p>
+<div class="top">
+<div class="stat"><div><b id="jx">J-0</b><span>avant le concert du vendredi 14 mai</span></div></div>
+<div class="stat"><svg class="ring" id="ring1" viewBox="0 0 36 36" aria-hidden="true"></svg><div><b id="pc1">0 %</b><span>chansons maîtrisées (paroles, chant, guitare)</span></div></div>
+<div class="stat"><svg class="ring" id="ring2" viewBox="0 0 36 36" aria-hidden="true"></svg><div><b id="pc2">0</b><span>jours de travail notés · série actuelle : <span id="streak">0</span></span></div></div>
+</div>
+</div></header>
+
+<section class="band" id="semaine"><div class="in">
+<div class="wk-head"><h2 id="wt">Cette semaine</h2><div class="wk-nav"><button id="wprev" aria-label="Semaine précédente">‹</button><button id="wnow">Aujourd'hui</button><button id="wnext" aria-label="Semaine suivante">›</button></div></div>
+<p class="sub" id="wd"></p>
+<div class="week">
+<div class="card">
+<div><span class="pill" id="wph"></span></div>
+<h3 id="wf" style="margin-top:8px"></h3>
+<div class="obj" id="wobj"></div>
+</div>
+<div class="card soft">
+<h3 id="dt">Aujourd'hui</h3>
+<p class="sub" style="font-size:14px">Touche ce que tu as travaillé ce jour-là.</p>
+<div class="today" id="tday">
+<button class="tg p" data-f="p" aria-pressed="false"><span class="ic">✎</span>Paroles<small>10 min</small></button>
+<button class="tg c" data-f="c" aria-pressed="false"><span class="ic">♪</span>Chant<small>10 min</small></button>
+<button class="tg g" data-f="g" aria-pressed="false"><span class="ic">♫</span>Guitare<small>15 min</small></button>
+</div>
+<label for="note" class="sub" style="display:block;margin-top:12px;font-size:14px">Note du jour (ce qui coince, ce qui va mieux)</label>
+<textarea id="note" placeholder="Ex. : refrain d'Amazigh oublié deux fois, transition vers le couplet 2 encore hésitante…"></textarea>
+<div class="routine"><h3 style="margin-top:14px;font-size:16px">Ma routine (40 min)</h3><ol>
+<li><b>Échauffement voix</b> 5 min : lèvres, sirènes, gammes douces.</li>
+<li><b>Paroles</b> 10 min : lire à voix haute, cacher, réciter, écrire de mémoire.</li>
+<li><b>Chant</b> 10 min : avec la piste du morceau, sans regarder le texte.</li>
+<li><b>Guitare</b> 15 min : grille au clic, puis jouer et chanter ensemble.</li>
+</ol></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="calendrier"><div class="in">
+<h2>Mon calendrier</h2>
+<p class="sub">Une case par jour, du 2 janvier au concert. Les trois traits se colorent selon ce qui a été fait. Touche un jour pour le remplir.</p>
+<div class="legend"><span><i style="background:var(--p)"></i>Paroles</span><span><i style="background:var(--c)"></i>Chant</span><span><i style="background:var(--g)"></i>Guitare</span><span><i style="background:var(--earth);border-radius:50%"></i>Note</span><span><i style="background:var(--red)"></i>Concert</span></div>
+<div class="months" id="months"></div>
+</div></section>
+
+<section class="band" id="chansons"><div class="in">
+<h2>Mes chansons</h2>
+<p class="sub">Pour chacune, monte d'un cran quand c'est acquis : 1 je découvre · 2 avec support · 3 par cœur · 4 prêt pour la scène.</p>
+<div class="songs" id="songs"></div>
+</div></section>
+
+<section class="band" id="plan"><div class="in">
+<h2>Le chemin jusqu'au 14 mai</h2>
+<p class="sub">19 semaines en quatre étapes, du samedi 2 janvier au vendredi 14 mai (chaque semaine va du samedi au vendredi). Touche une semaine pour voir ses objectifs.</p>
+<div class="plan" id="plist"></div>
+<div class="links"><a href="../repetition/">Page de répétition (pistes et paroles qui défilent)</a><a href="../paroles/">Paroles</a></div>
+</div></section>
+
+<footer><span><b>Tanmirt !</b> Petit à petit, chaque jour.</span><span id="save">Enregistré dans ce navigateur</span></footer>
+<div class="tri"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SONGS=[
+ ['yahasrah','Ya Hasrah','La mineur',95,'Jaouad TANOUTI'],['amazigh','Amazigh','Ré mineur',87,'Mohamed Oubalek'],['amazian','Mohamed Amazian','La mineur',109,'Ayned'],
+ ['aghrib','D Aɣrib N Ussan','Si mineur',98,'Mohamed Boumcoussi'],['amatlou3','Amatlou3','La mineur',100,'Jaouad TANOUTI'],['assegwas','Assegwas n 20','Sol mineur',125,'Mohamed Oubalek'],
+ ['amsafad',"Amsafad' Nwem",'Fa',128,'Said Khottour'],['thisira','Thisira','Do♯ mineur',87,'Said Khottour']];
+const LV=['Pas commencé','Je découvre','Avec support','Par cœur','Prêt pour la scène'];
+const DIM=[['p','Paroles','--p'],['c','Chant','--c'],['g','Guitare','--g']];
+const D0=new Date(2027,0,2),GIG=new Date(2027,4,14),FIRST=D0;
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const fmt=d=>d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
+// --- le plan : 20 semaines
+const song=i=>({t:`${SONGS[i][1]}`,by:SONGS[i][4],ph:1,ch:[`Lire ${SONGS[i][1]} à voix haute chaque jour et comprendre chaque ligne`,'Couplet 1 et refrain par cœur (cacher, réciter, écrire de mémoire)','Toute la chanson par cœur, sans aucun support'],
+ gu:[`Grille d'accords au clic lent (${SONGS[i][3]-20} BPM)`,`Grille au tempo réel (${SONGS[i][3]} BPM), sans regarder les doigts`,'Chanter et jouer ensemble du début à la fin']});
+const PLAN=[...SONGS.map((_,i)=>song(i)),
+ {t:'Révision des titres 1 à 4',ph:2,ch:['Écrire de mémoire les paroles des titres 1 à 4','Chanter 1 à 4 avec la piste, texte fermé'],gu:['Enchaîner 1 à 4 au clic sans arrêt','Soigner les intros et les fins']},
+ {t:'Révision des titres 5 à 8',ph:2,ch:['Écrire de mémoire les paroles des titres 5 à 8','Chanter 5 à 8 avec la piste, texte fermé'],gu:['Enchaîner 5 à 8 au clic sans arrêt','Soigner les intros et les fins']},
+ {t:'Le set complet et les passages fragiles',ph:2,ch:['Réciter les 8 chansons dans l\'ordre du concert (en marchant, en voiture)','Reprendre chaque ligne oubliée 10 fois'],gu:['Set complet au clic, noter les passages fragiles','Passages fragiles 10 fois lentement puis au tempo']},
+ {t:'Premier filage chant + guitare',ph:2,ch:['Filage complet en s\'enregistrant (audio)','Réécouter et noter justesse et oublis'],gu:['Filage complet sans s\'arrêter, même en cas d\'erreur']},
+ {t:'Respiration et placement',ph:3,ch:['Marquer les respirations sur les paroles','Tenir les fins de phrases sans s\'essouffler'],gu:['Jouer plus doux sous la voix dans les couplets']},
+ {t:'Chanter vers le public',ph:3,ch:['Chanter en regardant devant soi, pas la guitare','Travailler les nuances couplet / refrain'],gu:['Changements d\'accords sans regarder le manche']},
+ {t:'Filage vidéo',ph:3,ch:['Se filmer sur le set complet','Regarder la vidéo et choisir 3 choses à améliorer'],gu:['Accordage rapide entre les titres']},
+ {t:'Répétitions avec le groupe',ph:3,ch:['Tenir les paroles même quand le groupe joue fort','Donner les départs (regards, signes)'],gu:['Se caler sur le percussionniste et la basse']},
+ {t:'Filage devant quelqu\'un',ph:3,ch:['Chanter le set devant 1 ou 2 proches','Gérer le trac : respiration avant chaque titre'],gu:['Jouer debout, avec la sangle, comme sur scène']},
+ {t:'Deux filages complets',ph:4,ch:['2 filages dans la semaine, voix ménagée les autres jours','Boire, dormir, pas de cris'],gu:['Cordes neuves en début de semaine','Liste du matériel prête']},
+ {t:'Semaine du concert',ph:4,ch:['Filage léger lundi seulement','Repos vocal 48 h avant le concert'],gu:['Vérifier guitare, câbles, accordeur, médiators']}];
+const PHN={1:'Étape 1 · Apprendre',2:'Étape 2 · Ancrer',3:'Étape 3 · Interpréter',4:'Étape 4 · Finaliser'};
+// --- état
+let S={d:{},o:{},m:{}};
+try{const l=JSON.parse(localStorage.getItem('prog14mai')||'null');if(l)S=Object.assign(S,l)}catch(e){}
+let db=null,docRef=null,ready=false,timer=null;
+function save(){try{localStorage.setItem('prog14mai',JSON.stringify(S))}catch(e){}
+ if(docRef&&ready){clearTimeout(timer);$('save').textContent='Enregistrement…';timer=setTimeout(()=>docRef.set(S).then(()=>$('save').textContent='Enregistré dans votre compte',()=>$('save').textContent='Enregistré dans ce navigateur seulement'),700)}}
+const today=new Date();today.setHours(0,0,0,0);
+const weekOf=d=>Math.max(0,Math.min(PLAN.length-1,Math.floor((d-D0)/6048e5)));
+let wk=weekOf(today),sel=iso(today<FIRST?FIRST:today>GIG?GIG:today);
+// --- dessin
+function ring(id,f,col){$(id).innerHTML=`<circle cx="18" cy="18" r="15" fill="none" stroke="#e9e6e0" stroke-width="5"/><circle cx="18" cy="18" r="15" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(f*94.2).toFixed(1)} 94.2" transform="rotate(-90 18 18)"/>`}
+function stats(){const days=Math.round((GIG-today)/864e5);$('jx').textContent=days>0?'J-'+days:days===0?'Jour J':'Fait !';
+ const tot=SONGS.length*12;let s=0;SONGS.forEach(([k])=>(S.m[k]||[0,0,0]).forEach(v=>s+=v));$('pc1').textContent=Math.round(100*s/tot)+' %';ring('ring1',s/tot,'#3d9a3a');
+ const worked=Object.entries(S.d).filter(([,v])=>v.p||v.c||v.g).length;$('pc2').textContent=worked;
+ const span=Math.max(1,Math.round((Math.min(today,GIG)-FIRST)/864e5)+1);ring('ring2',Math.min(1,worked/span),'#1f6fb8');
+ let st=0;for(let d=new Date(today);;d=add(d,-1)){const v=S.d[iso(d)];if(v&&(v.p||v.c||v.g))st++;else if(+d!==+today)break;else continue;if(d<FIRST)break}$('streak').textContent=st+(st>1?' jours':' jour')}
+function drawWeek(){const w=PLAN[wk],a=add(D0,wk*7),b=add(a,6);
+ $('wt').textContent=`Semaine ${wk+1} sur ${PLAN.length}`;$('wd').textContent=`Du ${fmt(a)} au ${fmt(b>GIG?GIG:b)}`+(today<D0&&wk===0?' · on commence le samedi 2 janvier':wk===weekOf(today)?' · semaine en cours':'');
+ $('wph').textContent=PHN[w.ph];$('wph').className='pill ph'+w.ph;$('wf').textContent=w.ph===1?'Chanson de la semaine : '+w.t+' (paroles de '+w.by+')':w.t;
+ const box=(arr,f,cls,lab,col)=>`<h4><i style="background:var(${col})"></i>${lab}</h4>`+arr.map((x,j)=>{const id=`w${wk}-${f}${j}`;return `<label class="${cls}"><input type="checkbox" data-o="${id}" ${S.o[id]?'checked':''}><span>${esc(x)}</span></label>`}).join('');
+ $('wobj').innerHTML=box(w.ch,'c','ch','Chant et paroles','--c')+box(w.gu,'g','gu','Guitare','--g');
+ $('wprev').disabled=wk===0;$('wnext').disabled=wk===PLAN.length-1}
+function drawDay(){const v=S.d[sel]||{},d=new Date(sel+'T00:00');$('dt').textContent=(sel===iso(today)?"Aujourd'hui, ":'')+d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+ document.querySelectorAll('#tday .tg').forEach(b=>b.setAttribute('aria-pressed',!!v[b.dataset.f]));if(document.activeElement!==$('note'))$('note').value=v.n||''}
+function drawCal(){const out=[];for(let m=new Date(2027,0,1);m<=GIG;m=new Date(m.getFullYear(),m.getMonth()+1,1)){
+  const first=(m.getDay()+6)%7,n=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();let h=`<div class="mo"><h3>${m.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}</h3><div class="grid">`+['L','M','M','J','V','S','D'].map(x=>`<div class="dow">${x}</div>`).join('');
+  for(let i=0;i<first;i++)h+='<div class="day out"></div>';
+  for(let i=1;i<=n;i++){const d=new Date(m.getFullYear(),m.getMonth(),i),k=iso(d),v=S.d[k]||{};const off=d<FIRST||d>GIG,gig=+d===+GIG;
+   const cls=['day',off?'off':'',gig?'gig':'',+d===+today?'now':'',k===sel?'sel':'',v.p&&v.c&&v.g?'full':'',v.n?'note':''].join(' ');
+   const lab=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+(gig?' : concert':'')+' : '+(DIM.filter(([f])=>v[f]).map(x=>x[1]).join(', ')||'rien de noté');
+   h+=`<button class="${cls}" ${off?'disabled':''} data-d="${k}" aria-label="${esc(lab)}"><span>${gig?'★':i}</span><span class="bars">${DIM.map(([f])=>`<i class="${f} ${v[f]?'on':''}"></i>`).join('')}</span></button>`}
+  out.push(h+'</div></div>')}
+ $('months').innerHTML=out.join('')}
+function drawSongs(){$('songs').innerHTML=SONGS.map(([k,t,ton,bpm,by])=>{const m=S.m[k]||[0,0,0],f=(m[0]+m[1]+m[2])/12;
+ return `<div class="song"><div class="hd"><div><h3>${esc(t)}</h3><div class="meta">Paroles de <b style="color:var(--ink)">${esc(by)}</b><br>${esc(ton)} · ${bpm} BPM</div></div><svg viewBox="0 0 36 36" aria-label="${Math.round(f*100)} %"><circle cx="18" cy="18" r="15" fill="none" stroke="#e9e6e0" stroke-width="5"/><circle cx="18" cy="18" r="15" fill="none" stroke="${f>=1?'#3d9a3a':'#f2c230'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(f*94.2).toFixed(1)} 94.2" transform="rotate(-90 18 18)"/><text x="18" y="21.5" text-anchor="middle" font-size="9" font-weight="800" fill="#1d2430">${Math.round(f*100)}</text></svg></div>`+
+ DIM.map(([f,lab,col],j)=>`<div class="lv" style="--col:var(${col})"><div class="nm">${lab}<b>${LV[m[j]]}</b></div><div class="steps">${[1,2,3,4].map(n=>`<button class="${m[j]>=n?'on':''}" data-s="${k}" data-j="${j}" data-n="${n}" aria-label="${esc(t)}, ${lab} : ${LV[n]}" aria-pressed="${m[j]>=n}"></button>`).join('')}</div></div>`).join('')+'</div>'}).join('')}
+function drawPlan(){const cur=weekOf(today);$('plist').innerHTML=PLAN.map((w,i)=>{const a=add(D0,i*7);let n=0,t=0;['c','g'].forEach(f=>(f==='c'?w.ch:w.gu).forEach((_,j)=>{t++;if(S.o[`w${i}-${f}${j}`])n++}));
+ return `<button class="prow ${i===cur?'cur':''}" data-w="${i}"><span class="dt">S${i+1} · ${fmt(a)}</span><span><span class="pill ph${w.ph}" style="margin-right:8px">${w.ph}</span><span class="tt">${esc(w.t)}</span></span><span class="bar" aria-label="${n} objectifs sur ${t}"><i style="width:${100*n/t}%"></i></span></button>`}).join('')}
+function all(){stats();drawWeek();drawDay();drawCal();drawSongs();drawPlan()}
+// --- interactions
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.f){const v=S.d[sel]=S.d[sel]||{};v[b.dataset.f]=v[b.dataset.f]?0:1;save();stats();drawDay();drawCal()}
+ else if(b.dataset.d){sel=b.dataset.d;wk=weekOf(new Date(sel+'T00:00'));drawWeek();drawDay();drawCal();if(innerWidth<900)$('semaine').scrollIntoView({behavior:'smooth'})}
+ else if(b.dataset.s){const m=S.m[b.dataset.s]=(S.m[b.dataset.s]||[0,0,0]).slice(),j=+b.dataset.j,n=+b.dataset.n;m[j]=m[j]===n?n-1:n;save();stats();drawSongs()}
+ else if(b.dataset.w!=null){wk=+b.dataset.w;drawWeek();$('semaine').scrollIntoView({behavior:'smooth'})}
+ else if(b.id==='wprev'){wk--;drawWeek()}else if(b.id==='wnext'){wk++;drawWeek()}
+ else if(b.id==='wnow'){wk=weekOf(today);sel=iso(today<FIRST?FIRST:today>GIG?GIG:today);drawWeek();drawDay();drawCal()}});
+document.addEventListener('change',e=>{const id=e.target.dataset.o;if(!id)return;S.o[id]=e.target.checked?1:0;save();drawPlan()});
+$('note').addEventListener('input',e=>{const v=S.d[sel]=S.d[sel]||{};v.n=e.target.value.slice(0,500);save();drawCal()});
+all();
+// --- enregistrement dans le compte (synchronise téléphone et ordinateur)
+(async()=>{try{if(!window.claude||!claude.use)return;const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d||!u)return;
+ const id=await u.id();if(!id)return;db=d;docRef=db.doc('data/users/'+id+'/prog');
+ const to=setTimeout(()=>{$('save').textContent='Enregistré dans ce navigateur (compte injoignable)'},10000);
+ docRef.onSnapshot(snap=>{if(snap.metadata&&snap.metadata.fromCache&&!snap.exists)return;clearTimeout(to);
+  if(snap.exists){const r=snap.data()||{};const merged={d:Object.assign({},S.d,r.d||{}),o:Object.assign({},S.o,r.o||{}),m:Object.assign({},S.m,r.m||{})};
+   if(!ready){S=merged;ready=true;all();save()}else if(JSON.stringify(r)!==JSON.stringify(S)){S={d:r.d||{},o:r.o||{},m:r.m||{}};all();try{localStorage.setItem('prog14mai',JSON.stringify(S))}catch(e){}}}
+  else if(!ready){ready=true;save()}
+  $('save').textContent='Enregistré dans votre compte'},()=>{clearTimeout(to);$('save').textContent='Enregistré dans ce navigateur seulement'})}catch(e){}})();
+}
+</script>
+</body>
+</html>

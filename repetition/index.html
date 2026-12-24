@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concert du 14 mai 2027</title>
+<meta name="claude:search" content="Page de répétition d'un concert de musique amazighe du Rif : setlist de 7 titres, et pour chaque titre des pistes audio par musicien à écouter seules ou ensemble (chant, guitares, basse, percussions, flûte) avec sa forme d'onde qui se colore pendant la lecture, les sections cliquables et un clic de métronome activable. Les paroles défilent à droite avec la chanson et on coche le programme de répétition. Ressemble à un lecteur multipiste ou à une conduite de groupe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+Tifinagh&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:#ffffff;--ink:#1d2430;--mut:#6b7280;--line:#e9e6e0;--card:#ffffff;--soft:#f7f5f1;--wave:#e3ded5;
+--blue:#1f6fb8;--green:#3d9a3a;--yellow:#f2c230;--red:#c8302c;--solo:var(--red);--earth:#9a6a3c;--ochre:#c98a00;
+--c-mix:var(--ink);--c-voix:var(--red);--c-guitare:var(--blue);--c-basse:var(--green);--c-perc:var(--ochre);--c-melo:var(--earth);--kar:#1f6fb8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Figtree,sans-serif;font-weight:800;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.tri{height:8px;background:linear-gradient(90deg,var(--blue) 0 33.3%,var(--green) 0 66.6%,var(--yellow) 0)}
+header{position:relative;overflow:hidden}
+header .z{position:absolute;right:-2vw;top:-6vw;font:clamp(180px,30vw,380px)/1 "Noto Sans Tifinagh",serif;color:var(--red);opacity:.07;pointer-events:none;user-select:none}
+header .k{color:var(--blue);font-weight:600}
+header h1{font-size:clamp(34px,5.4vw,56px);margin-top:6px}
+header h1 b{color:var(--red);font-weight:800}
+header p{margin:10px 0 0;color:var(--mut);font-size:17px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+button{font:600 15px Figtree,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:22px;position:relative}
+.set button{text-align:left;padding:10px 12px;border-radius:12px;line-height:1.25;border-bottom:4px solid transparent}
+.set button small{display:block;color:var(--mut);font-weight:400}
+.set button[aria-pressed=true]{border-color:var(--line);border-bottom-color:var(--red);box-shadow:0 1px 0 var(--line)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+.song-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:end}
+.song-head a{color:var(--blue);font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:10px 32px;margin:14px 0 18px;color:var(--mut);font-size:14px}
+.meta b{color:var(--ink);font-size:21px;display:block;font-weight:800}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-bottom:16px;font-size:15px}
+.ctl label{display:flex;gap:8px;align-items:center}
+.ctl input[type=checkbox]{width:22px;height:22px;accent-color:var(--red)}
+.ctl input[type=range]{width:120px;accent-color:var(--red)}
+#clock{font-weight:800;font-size:22px;margin-left:auto;font-variant-numeric:tabular-nums}
+.stage{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){.stage{grid-template-columns:minmax(0,1fr) 360px}.side{position:sticky;top:16px;height:calc(100vh - 32px)}}
+.tracks{--lab:9.5em}
+.secs{display:flex;margin-left:var(--lab);gap:2px}
+.secs button{background:none;border:0;border-top:6px solid var(--sc);border-radius:0;min-height:48px;padding:5px 4px 2px;font-size:12px;line-height:1.2;text-align:left;overflow:hidden;color:var(--ink)}
+.secs button i{display:block;font-style:normal;font-weight:400;color:var(--mut)}
+.t-Intro{--sc:#e2d3b4}.t-Couplet{--sc:var(--blue)}.t-Refrain{--sc:var(--yellow)}.t-Solo{--sc:var(--red)}.t-Pont{--sc:var(--green)}.t-Fin{--sc:#cfc7b8}
+.tr{display:grid;grid-template-columns:46px calc(var(--lab) - 46px - .6em) minmax(0,1fr);gap:0 .6em;align-items:center;border-top:1px solid var(--line);padding:9px 0}
+.tr .play{width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;border:2px solid var(--c);background:transparent;color:var(--c);font-size:16px}
+.tr.on .play{background:var(--c);color:var(--bg)}
+.tr .who{font-weight:600;font-size:15px;line-height:1.2}
+.tr .who span{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.tr.on .who{color:var(--c)}
+.tr canvas{width:100%;height:60px;display:block;cursor:pointer}
+.tr.none .who,.tr .msg{color:var(--mut);font-size:14px}
+.note{font-size:14px;color:var(--mut);margin-top:12px;max-width:75ch}
+.side{background:var(--soft);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;max-height:62vh;overflow:hidden}
+@media(min-width:1000px){.side{max-height:none}}
+.side h3{font-size:20px;padding:16px 20px 4px;display:flex;gap:10px;align-items:baseline}
+.side h3::before{content:"ⵣ";font-family:"Noto Sans Tifinagh",serif;color:var(--red);font-weight:400}
+.side .hint{font-size:13px;color:var(--mut);padding:0 20px 10px;margin:0;border-bottom:1px solid var(--line)}
+.ly{overflow-y:auto;padding:10px 20px 40vh;scroll-behavior:smooth;flex:1}
+.ly .s{font-size:13px;font-weight:600;color:var(--mut);margin:18px 0 4px}
+.ly p{margin:0;padding:4px 0;font-size:21px;line-height:1.35;font-weight:700;cursor:pointer;transition:opacity .25s}
+.ly p span{--f:0%;background:linear-gradient(90deg,var(--kar) var(--f),#111 var(--f));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ly p.past span{--f:100%}
+.ly p.now{opacity:1}
+#plan{border-top:1px solid var(--line)}
+.plan{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:18px}
+.ph{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.ph h3{font-size:19px}
+.ph .d{color:var(--blue);font-weight:600;font-size:14px;margin:4px 0 10px}
+.ph label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:15px}
+.ph input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--green)}
+.bar{height:8px;border-radius:4px;background:var(--line);margin-top:14px;overflow:hidden}
+.bar div{height:100%;background:var(--green)}
+.routine{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.routine span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px}
+footer{padding:22px max(5vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:14px}
+footer b{color:var(--red);font-size:20px}
+@media(max-width:600px){.tracks{--lab:7em}.tr{grid-template-columns:40px calc(var(--lab) - 40px - .5em) minmax(0,1fr);gap:0 .5em}.tr .play{width:40px;height:40px;min-height:40px}.tr .who span{display:none}.secs button i{display:none}#clock{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.ly{scroll-behavior:auto}.ly p{transition:none}}
+@media print{header,nav,.set,#plan,.player,footer,.tri{display:none}.side{max-height:none;height:auto;border:0}.ly{overflow:visible;padding-bottom:0}.ly p{opacity:1}.ly p span{color:#000;background:none}}
+</style>
+</head>
+<body>
+<div class="tri"></div>
+<header class="band"><div class="in">
+<span class="z" aria-hidden="true">ⵣ</span>
+<h1>Jaouad Tanouti · <b>Sur les pas de la mémoire</b></h1>
+<p>7 titres à répéter : chant, guitare, basse, percussions et flûte.</p>
+<nav><a href="" data-go="jeu">Écouter sa partie</a><a href="" data-go="paroles">Paroles</a></nav>
+<div class="set" id="set" role="group" aria-label="Setlist"></div>
+</div></header>
+
+<section class="band" id="jeu"><div class="in stage">
+<div class="player">
+<div class="song-head"><h2 id="st">Chargement…</h2><a id="yt" href="#">Vidéo sur YouTube</a></div>
+<div class="meta" id="meta"></div>
+<div class="ctl">
+<label><input type="checkbox" id="clic" checked> Clic (métronome)</label>
+<label>Volume du clic <input type="range" id="cvol" min="0" max="1" step="0.05" value="0.5" aria-label="Volume du clic"></label>
+<span id="clock">0:00</span>
+</div>
+<div class="tracks" id="tracks"><div class="secs" id="secs"></div><div id="rows"></div></div>
+
+
+</div>
+<aside class="side" id="paroles" aria-label="Paroles">
+<h3 id="lt">Paroles</h3>
+<p class="hint" id="la" style="padding-bottom:2px;border:0;font-weight:600;color:var(--ink)"></p>
+<p class="hint">Latin tarifit : ɣ = gh, x = kh, c = ch, ε = 3, q = 9, ḥ = h fort, ḍ = dh appuyé, u = ou.</p>
+<div class="ly" id="ly"></div>
+</aside>
+</div></section>
+
+
+
+<footer><span><b>Tanmirt !</b> Merci à tous les musiciens.</span><span>Jaouad Tanouti, chant et guitare</span></footer>
+<div class="tri"></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const probe=document.createElement('i');probe.style.display='none';document.body.append(probe);
+const css=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let D,S,cur=0,pos=0,playing=false,ctx,t0=0,bufs={},srcs={},active=new Set(),clickTimer,nextBeat=0,raf,lyIdx=-1,gen=0;
+
+function beatTimes(t){const b=t.beats;if(b.list)return b.list.map((x,i)=>[x,((i-(b.down||0))%4+4)%4===0]);
+ const out=[];for(let i=0,x=b.off;x<t.dur;i++,x+=b.per)out.push([x,i%4===b.down]);return out}
+const now=()=>playing?ctx.currentTime-t0:pos;
+
+function drawSet(){$('set').innerHTML=S.map((t,i)=>`<button aria-pressed="${i===cur}" data-i="${i}">${i+1}. ${esc(t.titre)}<small>${fmt(t.dur)}</small></button>`).join('')}
+
+function drawSong(){const t=S[cur];stopAll();pos=0;active=new Set();lyIdx=-1;
+ $('st').textContent=(cur+1)+'. '+t.titre;$('yt').href=t.yt||'#';$('yt').style.display=t.yt?'':'none';
+ $('meta').innerHTML=[['Paroles',t.auteur],['Tonalité',t.ton],['Tempo du clic',t.bpm+' BPM'],['Durée',fmt(t.dur)]].map(([a,b])=>`<span>${a}<b>${esc(b)}</b></span>`).join('');
+ $('secs').innerHTML=t.secs.map(s=>`<button class="t-${s.t}" style="flex:${s.b-s.a}" data-seek="${s.a}" title="${esc(s.n)} · ${fmt(s.a)}">${esc(s.n)}<i>${esc(s.acc)}</i></button>`).join('');
+ $('rows').innerHTML=D.pistes.map(p=>t.pistes[p.k]?`<div class="tr" data-k="${p.k}" style="--c:var(--c-${p.k})"><button class="play" data-tog="${p.k}" aria-pressed="false" aria-label="Allumer la piste ${esc(p.nom)}">▶</button><div class="who">${esc(p.nom)}<span>${esc(p.inst)}</span></div><canvas data-k="${p.k}" tabindex="0" aria-label="Forme d'onde ${esc(p.nom)}"></canvas></div>`
+  :`<div class="tr none"><span></span><div class="who">${esc(p.nom)}<span>${esc(p.inst)}</span></div><div class="msg">Pas de ${esc(p.inst)} dans l'enregistrement original : partie à créer en répétition.</div></div>`).join('');
+ 
+ $('lt').textContent='Paroles · '+t.titre;$('la').textContent='Texte de '+t.auteur;
+ $('ly').innerHTML=t.paroles.map((d,i)=>d.s?`<div class="s">${esc(d.s)}</div>`:`<p data-t="${d.t}" data-n="${i}"><span>${esc(d.l)}</span></p>`).join('')||'<p>Paroles à venir.</p>';
+ $('ly').scrollTop=0;drawSet();drawRows();drawWaves();tick()}
+
+function drawRows(){document.querySelectorAll('.tr[data-k]').forEach(r=>{const on=playing&&active.has(r.dataset.k),b=r.querySelector('.play');r.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'❚❚':'▶';b.setAttribute('aria-label',(on?'Arrêter ':'Écouter ')+r.querySelector('.who').firstChild.textContent)})}
+
+function drawWaves(){const t=S[cur],p=now();document.querySelectorAll('#rows canvas').forEach(c=>{
+ const k=c.dataset.k,pk=t.pistes[k],w=c.clientWidth,h=c.clientHeight,r=devicePixelRatio||1;
+ if(c.width!==Math.round(w*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);
+ const n=Math.min(pk.length,Math.floor(w/3)),bw=w/n,px=p/t.dur*w,on=active.has(k),dim=css('--wave'),done=on?css('--c-'+k):css('--mut');
+ g.fillStyle=dim;g.globalAlpha=.5;for(const s of t.secs)if(s.a>0)g.fillRect(s.a/t.dur*w,0,1,h);g.globalAlpha=1;
+ for(let i=0;i<n;i++){const a=Math.floor(i*pk.length/n),b=Math.floor((i+1)*pk.length/n);let m=0;for(let j=a;j<b;j++)m=Math.max(m,pk[j]);
+  const x=i*bw,y=Math.max(1,m*h*.92);g.fillStyle=x+bw<=px?done:dim;g.fillRect(x+.5,(h-y)/2,Math.max(1,bw-1.2),y)}
+ g.fillStyle=playing?css('--solo'):css('--mut');g.fillRect(px-1,0,2,h)})}
+
+function tick(){const t=S[cur],p=now();$('clock').textContent=fmt(Math.max(0,p))+' / '+fmt(t.dur);
+ const ps=[...$('ly').querySelectorAll('p[data-t]')];let k=-1;for(let i=0;i<ps.length;i++){if(+ps[i].dataset.t<=p)k=i;else break}
+ if(k>=0){const e=ps[k],v=t.paroles[+e.dataset.n].v;let tot=0,got=0;for(const [a,b] of v){tot+=b-a;got+=Math.max(0,Math.min(b,p)-a)}e.firstChild.style.setProperty('--f',(100*got/tot).toFixed(1)+'%')}
+ if(k!==lyIdx){lyIdx=k;ps.forEach((e,i)=>{e.classList.toggle('now',i===k);e.classList.toggle('past',i<k);if(i!==k)e.firstChild.style.removeProperty('--f')});
+  const el=ps[Math.max(0,k)],box=$('ly');if(el)box.scrollTop=el.offsetTop-box.offsetTop-box.clientHeight*.3}}
+
+async function buf(k){const id=S[cur].key+'_'+k;if(bufs[id])return bufs[id];
+ const r=await fetch('audio/'+id+'.mp3');if(!r.ok)throw new Error('fichier '+id+' introuvable');return bufs[id]=await ctx.decodeAudioData(await r.arrayBuffer())}
+
+function click(when,strong){if(!$('clic').checked)return;const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=strong?1600:1000;
+ const v=+$('cvol').value;g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(v*(strong?1:.6),when+.002);g.gain.exponentialRampToValueAtTime(.0001,when+.05);
+ o.connect(g).connect(ctx.destination);o.start(when);o.stop(when+.06)}
+function sched(){if(!playing)return;const bt=beatTimes(S[cur]),p=ctx.currentTime-t0;
+ while(nextBeat<bt.length&&bt[nextBeat][0]<p+.15){const [x,s]=bt[nextBeat];if(x>=p-.01)click(t0+x,s);nextBeat++}}
+
+function startSrc(k,ab,when){const s=ctx.createBufferSource();s.buffer=ab;s.connect(ctx.destination);const off=when-t0;
+ if(off>=ab.duration)return;s.start(when,Math.max(0,off));s.onended=()=>{if(srcs[k]===s){delete srcs[k];if(playing&&!Object.keys(srcs).length&&now()>=S[cur].dur-.3){stopAll();pos=0;drawWaves();tick()}}};srcs[k]=s}
+function stopSrcs(){for(const k in srcs){srcs[k].onended=null;try{srcs[k].stop()}catch(e){}}srcs={}}
+function stopAll(){if(playing)pos=Math.min(S[cur].dur,ctx.currentTime-t0);stopSrcs();playing=false;gen++;clearInterval(clickTimer);cancelAnimationFrame(raf);if(D)drawRows()}
+
+async function startAll(from){ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();try{await ctx.resume()}catch(e){}
+ stopAll();if(from!=null)pos=from;if(!active.size)active.add('mix');const my=++gen;document.querySelectorAll('.tr[data-k]').forEach(r=>{if(active.has(r.dataset.k))r.querySelector('.play').textContent='…'});
+ let abs;try{abs=await Promise.all([...active].map(async k=>[k,await buf(k)]))}catch(e){drawRows();$('st').title='Lecture impossible : '+e.message;return}
+ if(my!==gen)return;const when=ctx.currentTime+.08;t0=when-pos;playing=true;abs.forEach(([k,ab])=>startSrc(k,ab,when));
+ const bt=beatTimes(S[cur]);nextBeat=bt.findIndex(x=>x[0]>=pos);if(nextBeat<0)nextBeat=bt.length;clickTimer=setInterval(sched,25);sched();drawRows();loop()}
+
+async function toggle(k){if(!playing){active=new Set([k]);return startAll()}
+ if(active.has(k)){active.delete(k);if(srcs[k]){srcs[k].onended=null;try{srcs[k].stop()}catch(e){}delete srcs[k]}
+  if(playing&&!active.size)stopAll();drawRows();drawWaves();return}
+ active.add(k);drawRows();drawWaves();
+ if(playing){const my=gen;let ab;try{ab=await buf(k)}catch(e){$('st').title='Lecture impossible : '+e.message;return}if(my===gen&&playing&&active.has(k)&&!srcs[k])startSrc(k,ab,ctx.currentTime+.05)}}
+
+function loop(){if(!playing)return;drawWaves();tick();raf=requestAnimationFrame(loop)}
+function seek(x){pos=Math.max(0,Math.min(S[cur].dur-.1,x));if(playing)startAll(pos);else{drawWaves();tick()}}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button,canvas,p[data-t]');if(!b)return;
+ if(b.dataset.i){cur=+b.dataset.i;drawSong()}
+  else if(b.dataset.tog)toggle(b.dataset.tog)
+ else if(b.dataset.seek!=null)seek(+b.dataset.seek)
+ else if(b.dataset.t!=null)seek(Math.max(0,+b.dataset.t-.3))
+ else if(b.tagName==='CANVAS'){const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*S[cur].dur;if(!playing){active=new Set([b.dataset.k]);startAll(x)}else seek(x)}});
+document.addEventListener('keydown',e=>{const c=e.target;if(c.tagName!=='CANVAS')return;
+ if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle(c.dataset.k)}if(e.key==='ArrowRight'){e.preventDefault();seek(now()+5)}if(e.key==='ArrowLeft'){e.preventDefault();seek(now()-5)}});
+new ResizeObserver(()=>D&&drawWaves()).observe($('rows'));
+try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(_){}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(!a)return;e.preventDefault();$(a.dataset.go).scrollIntoView({behavior:'smooth'})});
+
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;S=d.titres;drawSong()})
+ .catch(e=>{$('st').textContent='Impossible de charger les données : '+e.message});
+}
+</script>
+</body>
+</html>
