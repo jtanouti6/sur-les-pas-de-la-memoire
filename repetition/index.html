@@ -93,8 +93,6 @@ footer b{color:var(--red);font-size:20px}
 <header class="band"><div class="in">
 <span class="z" aria-hidden="true">ⵣ</span>
 <h1>Jaouad Tanouti · <b>Sur les pas de la mémoire</b></h1>
-<p>7 titres à répéter : chant, guitare, basse, percussions et flûte.</p>
-<nav><a href="" data-go="jeu">Écouter sa partie</a><a href="" data-go="paroles">Paroles</a></nav>
 <div class="set" id="set" role="group" aria-label="Setlist"></div>
 </div></header>
 
@@ -204,7 +202,7 @@ document.addEventListener('keydown',e=>{const c=e.target;if(c.tagName!=='CANVAS'
  if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle(c.dataset.k)}if(e.key==='ArrowRight'){e.preventDefault();seek(now()+5)}if(e.key==='ArrowLeft'){e.preventDefault();seek(now()-5)}});
 new ResizeObserver(()=>D&&drawWaves()).observe($('rows'));
 try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(_){}
-document.addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(!a)return;e.preventDefault();$(a.dataset.go).scrollIntoView({behavior:'smooth'})});
+
 
 fetch('data.json').then(r=>r.json()).then(d=>{D=d;S=d.titres;drawSong()})
  .catch(e=>{$('st').textContent='Impossible de charger les données : '+e.message});
